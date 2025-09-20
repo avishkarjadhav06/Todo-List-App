@@ -40,6 +40,7 @@ class _AdvancedTodoUI extends State<AdvancedTodoUI> {
           'title': obj.title,
           'description': obj.description,
           'date': obj.date,
+          'id': obj.id,
         };
         TodoDatabase().updateTodoData(mapobj);
       } else {
@@ -86,7 +87,7 @@ class _AdvancedTodoUI extends State<AdvancedTodoUI> {
 
   @override
   Widget build(BuildContext context) {
-    log("height: ${MediaQuery.of(context).size.height}");
+    //log("height: ${MediaQuery.of(context).size.height}");
     return Scaffold(
       body: Container(
         width: MediaQuery.of(context).size.width,
@@ -154,7 +155,7 @@ class _AdvancedTodoUI extends State<AdvancedTodoUI> {
                             topLeft: Radius.circular(40),
                             topRight: Radius.circular(40),
                           ),
-                          color: Color.fromRGBO(255, 255, 255, 1),
+                          color: Color.fromRGBO(255, 255, 255, 0.899),
                         ),
                         child: ListView.builder(
                           itemCount: todoList.length,
@@ -183,15 +184,15 @@ class _AdvancedTodoUI extends State<AdvancedTodoUI> {
 
   taskCard(int cardindex) {
     return Container(
-      margin: EdgeInsets.all(10),
+      margin: EdgeInsets.only(bottom: 20),
       padding: EdgeInsets.all(10),
       decoration: BoxDecoration(
-        color: Color.fromRGBO(255, 255, 255, 1.0),
+        color: Color.fromRGBO(255, 255, 255, 1),
         boxShadow: [
           BoxShadow(
             blurRadius: 10,
             spreadRadius: 0,
-            color: Color.fromRGBO(0, 0, 0, 0.16),
+            color: Color.fromRGBO(0, 0, 0, 0.36),
             offset: Offset(0, 4),
           ),
         ],
